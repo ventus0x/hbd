@@ -66,10 +66,10 @@ const PHOTOS = [
 ];
 
 const container = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ antialias:true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = false; // shadows off for smooth mobile performance
 container.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -82,14 +82,16 @@ player.position.set(0, 1.7, 7.2);
 player.add(camera);
 scene.add(player);
 let yaw = 0, pitch = -0.05; // face into the room (towards the black wall)
+let targetYaw = 0, targetPitch = -0.05, velX = 0, velZ = 0;
 
 // ---------- lights ----------
 scene.add(new THREE.AmbientLight(0xffffff, 0.75));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1);
 sun.position.set(6, 10, 4);
-sun.castShadow = true;
+sun.castShadow = false;
 scene.add(sun);
-[[-6,-4],[0,-5],[6,-4],[-6,3],[6,3]].forEach(([x,z])=>{
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444455, 0.55));
+[[-5,-4],[5,-4]].forEach(([x,z])=>{
   const s = new THREE.SpotLight(0xfff2d9, 55, 18, 0.55, 0.5);
   s.position.set(x, 4.6, z);
   s.target.position.set(x, 1.4, z - 2);
@@ -237,7 +239,7 @@ addEventListener('pointermove', e => {
   if (!dragging) return;
   const dx = e.clientX-lastX, dy = e.clientY-lastY;
   moved += Math.abs(dx)+Math.abs(dy);
-  yaw -= dx*0.0042; pitch = Math.max(-0.9, Math.min(0.9, pitch - dy*0.0035));
+  targetYaw -= dx*0.0042; targetPitch = Math.max(-0.9, Math.min(0.9, targetPitch - dy*0.0035));
   lastX = e.clientX; lastY = e.clientY;
 });
 
@@ -292,6 +294,9 @@ function animate(){
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
 
+  const lookLerp = 1 - Math.pow(0.0001, dt); // smooth look
+  yaw += (targetYaw - yaw) * lookLerp;
+  pitch += (targetPitch - pitch) * lookLerp;
   player.rotation.y = yaw;
   camera.rotation.x = pitch;
 
@@ -300,8 +305,11 @@ function animate(){
   let side = (keys['d']||keys['arrowright']?1:0) - (keys['a']||keys['arrowleft']?1:0) + joyVec.x;
   const speed = 3.4;
   const sin = Math.sin(yaw), cos = Math.cos(yaw);
-  player.position.x += (-sin*fwd + cos*side) * speed * dt;
-  player.position.z += (-cos*fwd - sin*side) * speed * dt;
+  const moveLerp = 1 - Math.pow(0.001, dt); // smooth walk acceleration
+  velX += ((-sin*fwd + cos*side) * speed - velX) * moveLerp;
+  velZ += ((-cos*fwd - sin*side) * speed - velZ) * moveLerp;
+  player.position.x += velX * dt;
+  player.position.z += velZ * dt;
   player.position.x = Math.max(-W/2+0.8, Math.min(W/2-0.8, player.position.x));
   player.position.z = Math.max(-D/2+0.9, Math.min(D/2-0.8, player.position.z));
 
