@@ -267,6 +267,36 @@ const thankLabel = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.44),
 thankLabel.position.set(3.5, 0.28, -5.58);
 scene.add(thankLabel);
 
+// KitKat packet beside the perfume, lying on the table
+const kitCanvas = document.createElement('canvas'); kitCanvas.width = 512; kitCanvas.height = 640;
+const kg = kitCanvas.getContext('2d');
+kg.fillStyle = '#d90429'; kg.fillRect(0,0,512,640);
+kg.fillStyle = '#b80322'; kg.fillRect(0,0,512,36); kg.fillRect(0,604,512,36);
+kg.fillStyle = '#ffffff'; kg.textAlign = 'center';
+kg.save(); kg.translate(34,320); kg.rotate(-Math.PI/2); kg.font = 'bold 26px Arial'; kg.fillText('Have a break, have a KitKat', 0, 0); kg.restore();
+kg.save(); kg.translate(478,320); kg.rotate(Math.PI/2); kg.font = 'bold 26px Arial'; kg.fillText('Have a break, have a KitKat', 0, 0); kg.restore();
+// green veg dot
+kg.fillStyle = '#ffffff'; kg.fillRect(66,66,52,52);
+kg.strokeStyle = '#0a7d2c'; kg.lineWidth = 5; kg.strokeRect(66,66,52,52);
+kg.fillStyle = '#0a7d2c'; kg.beginPath(); kg.arc(92,92,15,0,Math.PI*2); kg.fill();
+// white oval logo
+kg.save(); kg.translate(256,240); kg.rotate(-0.5);
+kg.fillStyle = '#ffffff'; kg.beginPath(); kg.ellipse(0,0,150,92,0,0,Math.PI*2); kg.fill();
+kg.fillStyle = '#d90429'; kg.font = 'italic bold 96px Arial'; kg.fillText('KitKat', 0, 34);
+kg.font = 'bold 28px Arial'; kg.fillText('Nestlé', 62, -58);
+kg.restore();
+kg.fillStyle = '#ffffff'; kg.font = 'bold 44px Arial';
+kg.fillText('my 11:11 wish?', 256, 430);
+kg.font = 'bold 38px Arial';
+kg.fillText('this break', 256, 490);
+kg.fillText('with you!', 256, 540);
+const kitTex = new THREE.CanvasTexture(kitCanvas); kitTex.colorSpace = THREE.SRGBColorSpace;
+const kitSide = new THREE.MeshStandardMaterial({ color:0xb80322, roughness:0.35 });
+const kitkat = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.06, 0.78),
+  [kitSide, kitSide, new THREE.MeshStandardMaterial({ map:kitTex, roughness:0.3 }), kitSide, kitSide, kitSide]);
+kitkat.position.set(2.5, 0.59, -6.4); kitkat.rotation.y = 0.22;
+scene.add(kitkat);
+
 // plaque on a plinth: "For You"
 function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   const c = document.createElement('canvas'); c.width=w; c.height=h;
