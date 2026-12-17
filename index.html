@@ -524,6 +524,31 @@ starTop.position.set(0,3.75,-0.035); tree.add(starTop);
 tree.position.set(-10.9,0,7.1);
 scene.add(tree);
 
+// chandelier hanging from the ceiling, centre of the room
+const chandelier = new THREE.Group();
+const goldCh = new THREE.MeshStandardMaterial({ color:0xd4af37, roughness:0.25, metalness:0.7 });
+const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.9,8), goldCh);
+chain.position.y = 4.55; chandelier.add(chain);
+[[1.15,3.85],[0.8,4.18],[0.45,4.45]].forEach(([r,y],ring)=>{
+  const hoop = new THREE.Mesh(new THREE.TorusGeometry(r,0.045,12,48), goldCh);
+  hoop.rotation.x = Math.PI/2; hoop.position.y = y; chandelier.add(hoop);
+  const count = 16 - ring*4;
+  for (let i=0;i<count;i++){
+    const a=i/count*Math.PI*2;
+    const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.07,12,10),
+      new THREE.MeshBasicMaterial({ color:0xfff2cc }));
+    bulb.position.set(Math.cos(a)*r,y+0.12,Math.sin(a)*r); chandelier.add(bulb);
+    const crystal=new THREE.Mesh(new THREE.ConeGeometry(0.045,0.16,6),
+      new THREE.MeshStandardMaterial({ color:0xdff4ff, roughness:0.1, metalness:0.2, transparent:true, opacity:0.85 }));
+    crystal.position.set(Math.cos(a)*r,y-0.16,Math.sin(a)*r); crystal.rotation.x=Math.PI; chandelier.add(crystal);
+  }
+});
+const drop = new THREE.Mesh(new THREE.SphereGeometry(0.13,16,12),
+  new THREE.MeshStandardMaterial({ color:0xff8fab, roughness:0.15, metalness:0.3, emissive:0x441122 }));
+drop.scale.y=1.35; drop.position.y=3.55; chandelier.add(drop);
+chandelier.position.set(0,0,-1);
+scene.add(chandelier);
+
 // fairy lights + balloons on the other table
 const bulbColors = [0xffd166, 0xff8fab, 0xffffff, 0xffb3c6];
 // ring of lights surrounding the balloons all around
