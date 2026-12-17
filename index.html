@@ -129,7 +129,7 @@ function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   g.fillStyle=bg; g.fillRect(0,0,w,h);
   g.fillStyle=fg; g.textAlign='center';
   lines.forEach((line,i)=>{
-    g.font = (i===0 ? 'bold 92px Georgia,serif' : '44px Georgia,serif');
+    g.font = (i===0 ? `bold ${line.length>18?58:92}px Georgia,serif` : '44px Georgia,serif');
     g.fillText(line, w/2, h/2 - 40 + i*105);
   });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
@@ -141,7 +141,7 @@ scene.add(plaque);
 
 // floating sign like the reel's chat bubble
 const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.85),
-  new THREE.MeshBasicMaterial({ map:textTexture(['every photo in here is us ❤️'],'#ffffff','#222222',1024,190), transparent:false }));
+  new THREE.MeshBasicMaterial({ map:textTexture(['every photo in here is us ❤️'],'#ffffff','#222222',1400,190), transparent:false }));
 sign.position.set(-5.5, 3.9, -8.28);
 scene.add(sign);
 
