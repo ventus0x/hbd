@@ -262,6 +262,12 @@ const perfumeTab = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.05), perfum
 perfumeTab.position.set(1.78, 1.5, -6.43); perfumeTab.rotation.y = -0.14;
 scene.add(perfumeTab);
 
+// thank-you text on the front of the table
+const thankLabel = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.44),
+  new THREE.MeshBasicMaterial({ map:textTexture(['Thankyouuu Subikshya Magar 😭🫂'],'#ffffff','#c2185b',1800,170) }));
+thankLabel.position.set(3.5, 0.28, -5.58);
+scene.add(thankLabel);
+
 // plaque on a plinth: "For You"
 function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   const c = document.createElement('canvas'); c.width=w; c.height=h;
