@@ -799,9 +799,6 @@ window.__enterMuseum = () => {
   document.getElementById('hud').style.display = 'block';
   document.getElementById('hint').style.display = 'block';
   if ('ontouchstart' in window) joy.style.display = 'block';
-  // autoplay the lyrics video on entry
-  document.getElementById('playerFrame').src='https://www.youtube.com/embed/SWY_mBHzl9c?autoplay=1&rel=0';
-  document.getElementById('player').style.display='flex';
 };
 window.__museumReady = true;
 if (window.__enterWhenReady) window.__enterMuseum();
