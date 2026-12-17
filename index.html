@@ -146,7 +146,7 @@ box(3.2, 0.9, 1.4, 0xffffff, 7.6, 0.45, -4.2);
 
 // small 3D bouquet on the left side of the table: red artificial flowers, pink wrapper
 const bouquet = new THREE.Group();
-const pinkMat = new THREE.MeshStandardMaterial({ color:0xf7a8c4, roughness:0.65, side:THREE.DoubleSide });
+const pinkMat = new THREE.MeshStandardMaterial({ color:0xfbd3e0, roughness:0.65, side:THREE.DoubleSide });
 const deepPinkMat = new THREE.MeshStandardMaterial({ color:0xec6fa5, roughness:0.65, side:THREE.DoubleSide });
 const wrapper = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.09, 0.72, 24, 1, true), pinkMat);
 wrapper.position.y = 0.36; bouquet.add(wrapper);
@@ -170,7 +170,7 @@ for (let i=0;i<8;i++){
   leaf.position.set(Math.cos(a)*0.3, 0.78, Math.sin(a)*0.3);
   leaf.rotation.y = -a; bouquet.add(leaf);
 }
-const redMat = new THREE.MeshStandardMaterial({ color:0xc8102e, roughness:0.55 });
+const redMat = new THREE.MeshStandardMaterial({ color:0xe0243f, roughness:0.55 });
 const darkRedMat = new THREE.MeshStandardMaterial({ color:0x8f0a22, roughness:0.55 });
 const flowerSpots = [[0,0.98,0],[0.24,0.9,0.08],[-0.24,0.9,0.08],[0.13,0.9,-0.2],[-0.13,0.9,-0.2],[0.26,0.86,-0.12],[-0.26,0.86,-0.12],[0,0.88,0.27]];
 flowerSpots.forEach(([x,y,z],i)=>{
@@ -182,13 +182,14 @@ flowerSpots.forEach(([x,y,z],i)=>{
     p.position.set(Math.cos(a)*0.07, 0, Math.sin(a)*0.07);
     flower.add(p);
   }
-  const centre = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), darkRedMat);
+  const centre = new THREE.Mesh(new THREE.SphereGeometry(0.08, 14, 10), new THREE.MeshStandardMaterial({ color:0xff5c73, roughness:0.5 }));
   centre.scale.y = 0.7; centre.position.y = 0.035; flower.add(centre);
   flower.position.set(x, y, z);
   bouquet.add(flower);
 });
 bouquet.position.set(1.0, 0.55, -6.4);
 bouquet.rotation.z = 0.06;
+bouquet.scale.setScalar(0.6); // small and cute
 scene.add(bouquet);
 
 // plaque on a plinth: "For You"
