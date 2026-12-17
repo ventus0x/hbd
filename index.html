@@ -297,6 +297,36 @@ const kitkat = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.06, 0.78),
 kitkat.position.set(2.5, 0.59, -6.4); kitkat.rotation.y = 0.22;
 scene.add(kitkat);
 
+// Dairy Milk packet beside the KitKat, lying on the table
+const dmCanvas = document.createElement('canvas'); dmCanvas.width = 400; dmCanvas.height = 800;
+const dg = dmCanvas.getContext('2d');
+const dmGrad = dg.createLinearGradient(0,0,400,800);
+dmGrad.addColorStop(0,'#4b1d8f'); dmGrad.addColorStop(1,'#2a0a5e');
+dg.fillStyle = dmGrad; dg.fillRect(0,0,400,800);
+dg.fillStyle = '#ffd21f';
+dg.beginPath(); dg.moveTo(28,44); dg.lineTo(215,44); dg.lineTo(185,150); dg.lineTo(150,118); dg.lineTo(28,118); dg.closePath(); dg.fill();
+dg.fillStyle = '#2a0a5e'; dg.textAlign = 'center';
+dg.font = 'bold 34px Arial'; dg.fillText('Maha Pack', 112, 84);
+dg.font = 'bold 40px Arial'; dg.fillText('NRs 100', 112, 126);
+dg.fillStyle = '#d4af37'; dg.font = 'italic bold 64px Georgia,serif'; dg.fillText('Cadbury', 200, 245);
+dg.fillStyle = '#ffffff'; dg.font = 'bold 92px Arial';
+dg.fillText('Dairy', 200, 390);
+dg.fillText('Milk', 200, 490);
+// chocolate swirl
+dg.fillStyle = '#5a2d16'; dg.beginPath(); dg.ellipse(200,620,105,62,-0.25,0,Math.PI*2); dg.fill();
+dg.fillStyle = '#7a3f1e'; dg.beginPath(); dg.ellipse(180,605,68,40,-0.25,0,Math.PI*2); dg.fill();
+dg.fillStyle = '#ffffff'; dg.beginPath(); dg.arc(105,620,20,0,Math.PI*2); dg.fill();
+// green veg dot
+dg.fillStyle = '#ffffff'; dg.fillRect(44,712,46,46);
+dg.strokeStyle = '#0a7d2c'; dg.lineWidth = 5; dg.strokeRect(44,712,46,46);
+dg.fillStyle = '#0a7d2c'; dg.beginPath(); dg.arc(67,735,13,0,Math.PI*2); dg.fill();
+const dmTex = new THREE.CanvasTexture(dmCanvas); dmTex.colorSpace = THREE.SRGBColorSpace;
+const dmSide = new THREE.MeshStandardMaterial({ color:0x2a0a5e, roughness:0.35 });
+const dairyMilk = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 1.0),
+  [dmSide, dmSide, new THREE.MeshStandardMaterial({ map:dmTex, roughness:0.3 }), dmSide, dmSide, dmSide]);
+dairyMilk.position.set(3.28, 0.59, -6.4); dairyMilk.rotation.y = -0.16;
+scene.add(dairyMilk);
+
 // plaque on a plinth: "For You"
 function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   const c = document.createElement('canvas'); c.width=w; c.height=h;
