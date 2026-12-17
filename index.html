@@ -445,6 +445,38 @@ const glassEdges = new THREE.LineSegments(new THREE.EdgesGeometry(glassCover.geo
 glassEdges.position.copy(glassCover.position);
 scene.add(glassEdges);
 
+// fairy lights + balloons on the other table
+const bulbColors = [0xffd166, 0xff8fab, 0xffffff, 0xffb3c6];
+for (let row=0; row<2; row++){
+  const y0 = 2.5 - row*0.55, z = -7.55 + row*0.35;
+  const points = [];
+  for (let i=0;i<=40;i++){
+    const t=i/40, x=-7.6 + t*4.4;
+    const y=y0 - Math.sin(t*Math.PI*3)*0.22;
+    points.push(new THREE.Vector3(x,y,z));
+    if (i%2===0){
+      const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,8),
+        new THREE.MeshBasicMaterial({ color:bulbColors[(i/2+row)%4] }));
+      bulb.position.set(x,y-0.07,z); scene.add(bulb);
+    }
+  }
+  const wire=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({ color:0x444455 }));
+  scene.add(wire);
+}
+const balloonColors=[0xff5c8a,0xff2e63,0xffc2d4,0xffffff,0xff8fab];
+[[-6.9,1.75,-6.55],[-6.35,2.0,-6.3],[-5.85,1.8,-6.6],[-5.35,2.05,-6.35],[-4.9,1.7,-6.55]].forEach(([x,y,z],i)=>{
+  const balloon=new THREE.Mesh(new THREE.SphereGeometry(0.34,24,18),
+    new THREE.MeshStandardMaterial({ color:balloonColors[i], roughness:0.18, metalness:0.05 }));
+  balloon.scale.set(1,1.18,1); balloon.position.set(x,y,z); scene.add(balloon);
+  const knot=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.1,10),
+    new THREE.MeshStandardMaterial({ color:balloonColors[i], roughness:0.4 }));
+  knot.position.set(x,y-0.44,z); knot.rotation.x=Math.PI; scene.add(knot);
+  const string=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,y-0.95,6),
+    new THREE.MeshBasicMaterial({ color:0xcccccc }));
+  string.position.set(x,(y-0.48+0.55)/2,z); scene.add(string);
+});
+
 // plaque on a plinth: "For You"
 function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   const c = document.createElement('canvas'); c.width=w; c.height=h;
