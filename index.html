@@ -447,16 +447,16 @@ scene.add(glassEdges);
 
 // fairy lights + balloons on the other table
 const bulbColors = [0xffd166, 0xff8fab, 0xffffff, 0xffb3c6];
-for (let row=0; row<2; row++){
-  const y0 = 2.5 - row*0.55, z = -7.55 + row*0.35;
+for (let row=0; row<4; row++){
+  const y0 = 2.85 - row*0.42, z = -7.7 + row*0.28;
   const points = [];
   for (let i=0;i<=40;i++){
     const t=i/40, x=-7.6 + t*4.4;
     const y=y0 - Math.sin(t*Math.PI*3)*0.22;
     points.push(new THREE.Vector3(x,y,z));
-    if (i%2===0){
+    if (true){
       const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,8),
-        new THREE.MeshBasicMaterial({ color:bulbColors[(i/2+row)%4] }));
+        new THREE.MeshBasicMaterial({ color:bulbColors[(i+row)%4] }));
       bulb.position.set(x,y-0.07,z); scene.add(bulb);
     }
   }
