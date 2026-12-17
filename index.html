@@ -358,6 +358,43 @@ const starSide = new THREE.MeshStandardMaterial({ color:0xd99a16, roughness:0.28
   scene.add(fiveStar);
 });
 
+// Kaprika Crunchy Wafers packed packet on the table
+const waferCanvas = document.createElement('canvas'); waferCanvas.width = 560; waferCanvas.height = 640;
+const wg = waferCanvas.getContext('2d');
+wg.fillStyle = '#2b1408'; wg.fillRect(0,0,560,640);
+wg.fillStyle = '#ffffff';
+wg.beginPath(); wg.ellipse(300,320,225,285,0,0,Math.PI*2); wg.fill();
+wg.fillStyle = '#d90429'; wg.fillRect(408,72,92,118);
+wg.save(); wg.translate(454,131); wg.rotate(Math.PI/2);
+wg.fillStyle = '#ffffff'; wg.textAlign = 'center'; wg.font = 'bold 40px Arial';
+wg.fillText('Kaprika', 0, 14); wg.restore();
+wg.save(); wg.translate(385,350); wg.rotate(Math.PI/2);
+wg.font = 'bold 84px Arial'; wg.lineWidth = 8; wg.strokeStyle = '#7a4a12';
+wg.strokeText('CRUNCHY', 0, -28); wg.fillStyle = '#c98a2d'; wg.fillText('CRUNCHY', 0, -28);
+wg.strokeText('WAFERS', 0, 62); wg.fillText('WAFERS', 0, 62);
+wg.restore();
+// wafer sticks with chocolate stripes
+[[150,430,-0.5],[215,520,-0.5]].forEach(([x,y,rot])=>{
+  wg.save(); wg.translate(x,y); wg.rotate(rot);
+  wg.fillStyle = '#f3d9a4'; wg.fillRect(-42,-95,84,190);
+  wg.fillStyle = '#7a3f1e';
+  [-70,-35,0,35,70].forEach(yy=>wg.fillRect(-42,yy,84,15));
+  wg.restore();
+});
+// cocoa pod
+wg.fillStyle = '#6d2b12'; wg.beginPath(); wg.ellipse(255,185,58,42,0.5,0,Math.PI*2); wg.fill();
+wg.fillStyle = '#a34a24'; wg.beginPath(); wg.ellipse(255,185,38,26,0.5,0,Math.PI*2); wg.fill();
+wg.fillStyle = '#2e7d4f'; wg.beginPath(); wg.ellipse(310,225,34,15,0.7,0,Math.PI*2); wg.fill();
+wg.fillStyle = '#2b1408'; wg.font = 'bold 26px Arial'; wg.textAlign = 'center';
+wg.fillText('CHOCOLATE', 118, 150);
+wg.font = '22px Arial'; wg.fillText('100% Veg', 455, 565);
+const waferTex = new THREE.CanvasTexture(waferCanvas); waferTex.colorSpace = THREE.SRGBColorSpace;
+const waferSide = new THREE.MeshStandardMaterial({ color:0x2b1408, roughness:0.35 });
+const wafers = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.1, 0.94),
+  [waferSide, waferSide, new THREE.MeshStandardMaterial({ map:waferTex, roughness:0.3 }), waferSide, waferSide, waferSide]);
+wafers.position.set(5.3, 0.61, -6.4); wafers.rotation.y = 0.14;
+scene.add(wafers);
+
 // plaque on a plinth: "For You"
 function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   const c = document.createElement('canvas'); c.width=w; c.height=h;
