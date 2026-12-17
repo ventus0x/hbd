@@ -24,6 +24,9 @@
   #viewer p{color:#fff;font-size:1.25rem;font-weight:700;margin:18px 0 6px}
   #viewer small{color:#fda4af}
   #closeViewer{margin-top:16px;background:#fff;color:#111;border:0;padding:12px 30px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer}
+  #player{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+  #player iframe{width:min(94vw,880px);aspect-ratio:16/9;border:0;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  #player button{margin-top:16px;background:#ff5c8a;color:#fff;border:0;border-radius:999px;padding:10px 26px;font-size:1rem;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -40,6 +43,10 @@
 <div id="hint">Drag to look around · WASD / joystick to walk · tap a photo</div>
 <div id="joy"><div id="stick"></div></div>
 
+<div id="player">
+  <iframe id="playerFrame" title="Music lyrics video" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  <button id="playerClose">Close ✕</button>
+</div>
 <div id="viewer">
   <img id="viewerImg" alt="Memory">
   <p id="viewerCaption"></p>
@@ -549,6 +556,35 @@ drop.scale.y=1.35; drop.position.y=3.55; chandelier.add(drop);
 chandelier.position.set(0,0,-1);
 scene.add(chandelier);
 
+// music lyrics video player screen on the front wall
+const screenCanvas=document.createElement('canvas'); screenCanvas.width=1280; screenCanvas.height=720;
+const scg=screenCanvas.getContext('2d');
+const scGrad=scg.createLinearGradient(0,0,1280,720);
+scGrad.addColorStop(0,'#1a0b2e'); scGrad.addColorStop(0.55,'#4b1050'); scGrad.addColorStop(1,'#c2185b');
+scg.fillStyle=scGrad; scg.fillRect(0,0,1280,720);
+scg.fillStyle='rgba(255,255,255,.9)'; scg.textAlign='center';
+scg.font='bold 64px Georgia,serif'; scg.fillText('🎵 Music Lyrics Video 🎵',640,150);
+scg.beginPath(); scg.arc(640,360,105,0,Math.PI*2);
+scg.fillStyle='rgba(255,92,138,.95)'; scg.fill();
+scg.fillStyle='#ffffff'; scg.beginPath();
+scg.moveTo(605,295); scg.lineTo(605,425); scg.lineTo(715,360); scg.closePath(); scg.fill();
+scg.font='bold 46px Georgia,serif'; scg.fillText('Tap to play ❤️',640,580);
+const screenTex=new THREE.CanvasTexture(screenCanvas); screenTex.colorSpace=THREE.SRGBColorSpace;
+const playerFrameMesh=new THREE.Mesh(new THREE.PlaneGeometry(7.4,4.25),
+  new THREE.MeshStandardMaterial({ color:0x111114, roughness:0.4 }));
+playerFrameMesh.position.set(0,2.6,8.36); playerFrameMesh.rotation.y=Math.PI;
+scene.add(playerFrameMesh);
+const playerScreen=new THREE.Mesh(new THREE.PlaneGeometry(7.05,3.95),
+  new THREE.MeshBasicMaterial({ map:screenTex }));
+playerScreen.position.set(0,2.6,8.33); playerScreen.rotation.y=Math.PI;
+playerScreen.userData.isPlayer=true;
+scene.add(playerScreen);
+photoMeshes.push(playerScreen);
+document.getElementById('playerClose').onclick=()=>{
+  document.getElementById('player').style.display='none';
+  document.getElementById('playerFrame').src='';
+};
+
 
 
 // fairy lights + balloons on the other table
@@ -745,6 +781,11 @@ function tapPhoto(e){
   const ndc = new THREE.Vector2((e.clientX/innerWidth)*2-1, -(e.clientY/innerHeight)*2+1);
   ray.setFromCamera(ndc, camera);
   const hit = ray.intersectObjects(photoMeshes)[0];
+  if (hit && hit.object.userData.isPlayer){
+    document.getElementById('playerFrame').src='https://www.youtube.com/embed/SWY_mBHzl9c?autoplay=1&rel=0';
+    document.getElementById('player').style.display='flex';
+    return;
+  }
   if (hit){
     document.getElementById('viewerImg').src = hit.object.userData.photo.src;
     document.getElementById('viewerCaption').textContent = hit.object.userData.photo.caption;
