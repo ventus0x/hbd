@@ -195,6 +195,41 @@ bouquet.rotation.z = 0.05;
 bouquet.scale.setScalar(0.72); // small and cute
 scene.add(bouquet);
 
+// Enchanteur Romantic perfume box, right side of the bouquet
+const perfumeCanvas = document.createElement('canvas'); perfumeCanvas.width = 512; perfumeCanvas.height = 800;
+const pg = perfumeCanvas.getContext('2d');
+const grad = pg.createLinearGradient(0,0,0,800);
+grad.addColorStop(0,'#f78fb8'); grad.addColorStop(0.35,'#fff5f8'); grad.addColorStop(1,'#ffffff');
+pg.fillStyle = grad; pg.fillRect(0,0,512,800);
+pg.strokeStyle = '#e8b7c8'; pg.lineWidth = 4; pg.strokeRect(70,150,372,520);
+pg.fillStyle = '#333333'; pg.textAlign = 'center';
+pg.font = 'italic bold 58px Georgia,serif'; pg.fillText('Enchanteur', 256, 255);
+pg.font = '30px Georgia,serif'; pg.fillText('Eau de Toilette', 256, 305);
+pg.fillStyle = '#e75480'; pg.font = 'italic bold 54px Georgia,serif'; pg.fillText('Romantic', 256, 375);
+// three pink roses
+[[190,520,78],[320,520,88],[255,610,82]].forEach(([x,y,r])=>{
+  for (let ring=3; ring>=1; ring--){
+    pg.fillStyle = ['#f48fb1','#f06292','#ec407a'][3-ring];
+    pg.beginPath(); pg.arc(x,y,r*ring/3,0,Math.PI*2); pg.fill();
+  }
+  pg.strokeStyle = '#c2185b'; pg.lineWidth = 5;
+  pg.beginPath(); pg.arc(x,y,r*0.32,0.4,Math.PI*1.7); pg.stroke();
+});
+pg.fillStyle = '#e75480'; pg.font = 'italic 27px Georgia,serif';
+pg.fillText('The fragrance of French romance,', 256, 725);
+pg.fillText('anytime, anywhere!', 256, 762);
+const perfumeTex = new THREE.CanvasTexture(perfumeCanvas); perfumeTex.colorSpace = THREE.SRGBColorSpace;
+const perfumeSide = new THREE.MeshStandardMaterial({ color:0xfbd3e0, roughness:0.6 });
+const perfumeTop = new THREE.MeshStandardMaterial({ color:0xf78fb8, roughness:0.6 });
+const perfumeBox = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.88, 0.3),
+  [perfumeSide, perfumeSide, perfumeTop, perfumeSide,
+   new THREE.MeshStandardMaterial({ map:perfumeTex, roughness:0.55 }), perfumeSide]);
+perfumeBox.position.set(1.78, 0.99, -6.4); perfumeBox.rotation.y = -0.14;
+scene.add(perfumeBox);
+const perfumeTab = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.05), perfumeTop);
+perfumeTab.position.set(1.78, 1.5, -6.43); perfumeTab.rotation.y = -0.14;
+scene.add(perfumeTab);
+
 // plaque on a plinth: "For You"
 function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   const c = document.createElement('canvas'); c.width=w; c.height=h;
