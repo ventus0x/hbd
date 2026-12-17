@@ -25,9 +25,6 @@
   #viewer small{color:#fda4af}
   #closeViewer{margin-top:16px;background:#fff;color:#111;border:0;padding:12px 30px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer}
 </style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
 </head>
 <body>
 <div id="scene"></div>
@@ -50,8 +47,32 @@
   <button id="closeViewer">Close ✕</button>
 </div>
 
+<script>
+  // Enter button works even if the 3D engine is still loading
+  window.__museumReady = false;
+  document.getElementById('enterBtn').addEventListener('click', function(){
+    var btn = document.getElementById('enterBtn');
+    if (!window.__museumReady){
+      btn.textContent = 'Loading museum… ⏳';
+      btn.disabled = true;
+      window.__enterWhenReady = true;
+      setTimeout(function(){
+        if (!window.__museumReady){
+          btn.textContent = 'Still loading… check internet, tap to retry';
+          btn.disabled = false;
+        }
+      }, 12000);
+      return;
+    }
+    window.__enterMuseum();
+  });
+  window.addEventListener('error', function(e){
+    var btn = document.getElementById('enterBtn');
+    if (btn && !window.__museumReady) btn.textContent = 'Loading problem — refresh garera try gara';
+  });
+</script>
 <script type="module">
-import * as THREE from 'three';
+import * as THREE from './three.module.js';
 
 // ---------- demo photos (replace these later with real photos) ----------
 const PHOTOS = [
@@ -274,12 +295,14 @@ function tapPhoto(e){
 document.getElementById('closeViewer').onclick = () =>
   document.getElementById('viewer').style.display = 'none';
 
-document.getElementById('enterBtn').onclick = () => {
+window.__enterMuseum = () => {
   document.getElementById('start').style.display = 'none';
   document.getElementById('hud').style.display = 'block';
   document.getElementById('hint').style.display = 'block';
   if ('ontouchstart' in window) joy.style.display = 'block';
 };
+window.__museumReady = true;
+if (window.__enterWhenReady) window.__enterMuseum();
 
 addEventListener('resize', () => {
   camera.aspect = innerWidth/innerHeight;
