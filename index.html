@@ -144,52 +144,55 @@ box(6.5, 0.55, 1.6, 0xffffff, 3.5, 0.28, -6.4);
 box(4.5, 0.55, 1.6, 0xffffff, -5.5, 0.28, -6.4);
 box(3.2, 0.9, 1.4, 0xffffff, 7.6, 0.45, -4.2);
 
-// small 3D bouquet on the left side of the table: red artificial flowers, pink wrapper
+// small 3D bouquet like Samir's video: one big red satin rose, cream wrapper, red bow
 const bouquet = new THREE.Group();
-const pinkMat = new THREE.MeshStandardMaterial({ color:0xfbd3e0, roughness:0.65, side:THREE.DoubleSide });
-const deepPinkMat = new THREE.MeshStandardMaterial({ color:0xec6fa5, roughness:0.65, side:THREE.DoubleSide });
-const wrapper = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.09, 0.72, 24, 1, true), pinkMat);
-wrapper.position.y = 0.36; bouquet.add(wrapper);
-const wrapperInner = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.08, 0.66, 24, 1, true), deepPinkMat);
-wrapperInner.position.y = 0.4; bouquet.add(wrapperInner);
-const rim = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.035, 10, 32), deepPinkMat);
-rim.rotation.x = Math.PI/2; rim.position.y = 0.72; bouquet.add(rim);
-const ribbon = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.045, 10, 24),
-  new THREE.MeshStandardMaterial({ color:0xd6336c, roughness:0.5 }));
-ribbon.rotation.x = Math.PI/2; ribbon.position.y = 0.3; bouquet.add(ribbon);
-[-1,1].forEach(side=>{
-  const bow = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.24, 12),
-    new THREE.MeshStandardMaterial({ color:0xd6336c, roughness:0.5 }));
-  bow.position.set(side*0.16, 0.3, 0.17); bow.rotation.z = side*1.25; bouquet.add(bow);
-});
-const leafMat = new THREE.MeshStandardMaterial({ color:0x2e7d4f, roughness:0.7 });
-for (let i=0;i<8;i++){
-  const a = i/8*Math.PI*2;
-  const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), leafMat);
-  leaf.scale.set(1, 0.32, 0.55);
-  leaf.position.set(Math.cos(a)*0.3, 0.78, Math.sin(a)*0.3);
-  leaf.rotation.y = -a; bouquet.add(leaf);
+const creamMat = new THREE.MeshStandardMaterial({ color:0xfff6e8, roughness:0.8, side:THREE.DoubleSide });
+const creamShade = new THREE.MeshStandardMaterial({ color:0xf3e3c8, roughness:0.8, side:THREE.DoubleSide });
+// layered pointed wrapper sheets, fanned out
+for (let i=0;i<7;i++){
+  const a = (i/7)*Math.PI*2;
+  const sheet = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.95, 4), i%2 ? creamMat : creamShade);
+  sheet.scale.set(1, 1, 0.38);
+  sheet.position.set(Math.cos(a)*0.16, 0.42, Math.sin(a)*0.16);
+  sheet.rotation.set(Math.sin(a)*0.5, -a, -Math.cos(a)*0.5);
+  bouquet.add(sheet);
 }
-const redMat = new THREE.MeshStandardMaterial({ color:0xe0243f, roughness:0.55 });
-const darkRedMat = new THREE.MeshStandardMaterial({ color:0x8f0a22, roughness:0.55 });
-const flowerSpots = [[0,0.98,0],[0.24,0.9,0.08],[-0.24,0.9,0.08],[0.13,0.9,-0.2],[-0.13,0.9,-0.2],[0.26,0.86,-0.12],[-0.26,0.86,-0.12],[0,0.88,0.27]];
-flowerSpots.forEach(([x,y,z],i)=>{
-  const flower = new THREE.Group();
-  for (let petal=0; petal<6; petal++){
-    const a = petal/6*Math.PI*2;
-    const p = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 8), i%2 ? redMat : darkRedMat);
-    p.scale.set(1, 0.55, 1);
-    p.position.set(Math.cos(a)*0.07, 0, Math.sin(a)*0.07);
-    flower.add(p);
-  }
-  const centre = new THREE.Mesh(new THREE.SphereGeometry(0.08, 14, 10), new THREE.MeshStandardMaterial({ color:0xff5c73, roughness:0.5 }));
-  centre.scale.y = 0.7; centre.position.y = 0.035; flower.add(centre);
-  flower.position.set(x, y, z);
-  bouquet.add(flower);
+const wrapCore = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.1, 0.7, 20, 1, true), creamMat);
+wrapCore.position.y = 0.36; bouquet.add(wrapCore);
+// red ribbon bow at the pinch
+const bowMat = new THREE.MeshStandardMaterial({ color:0xd90429, roughness:0.45 });
+const pinch = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.05, 10, 24), bowMat);
+pinch.rotation.x = Math.PI/2; pinch.position.y = 0.34; bouquet.add(pinch);
+[-1,1].forEach(side=>{
+  const loop = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), bowMat);
+  loop.scale.set(1.25, 0.62, 0.45);
+  loop.position.set(side*0.17, 0.38, 0.16); loop.rotation.z = side*0.45; bouquet.add(loop);
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.3, 10), bowMat);
+  tail.position.set(side*0.1, 0.16, 0.17); tail.rotation.z = side*0.5 + Math.PI; bouquet.add(tail);
 });
+// one big red satin rose, spiral petals
+const rose = new THREE.Group();
+const roseMats = [0xd90429, 0xb80322, 0xef233c].map(c=>new THREE.MeshStandardMaterial({ color:c, roughness:0.42 }));
+for (let ring=0; ring<3; ring++){
+  const count = 9 - ring*2, radius = 0.3 - ring*0.09, size = 0.17 - ring*0.03;
+  for (let i=0;i<count;i++){
+    const a = i/count*Math.PI*2 + ring*0.5;
+    const petal = new THREE.Mesh(new THREE.SphereGeometry(size, 14, 10), roseMats[(i+ring)%3]);
+    petal.scale.set(1, 0.42, 0.78);
+    petal.position.set(Math.cos(a)*radius, ring*0.07, Math.sin(a)*radius);
+    petal.rotation.y = -a; petal.rotation.z = Math.cos(a)*0.35; petal.rotation.x = -Math.sin(a)*0.35;
+    rose.add(petal);
+  }
+}
+const roseCore = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), roseMats[1]);
+roseCore.scale.y = 0.75; roseCore.position.y = 0.16; rose.add(roseCore);
+const roseSwirl = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.035, 10, 24), roseMats[2]);
+roseSwirl.rotation.x = Math.PI/2; roseSwirl.position.y = 0.25; rose.add(roseSwirl);
+rose.position.y = 0.88; rose.rotation.x = 0.35;
+bouquet.add(rose);
 bouquet.position.set(1.0, 0.55, -6.4);
-bouquet.rotation.z = 0.06;
-bouquet.scale.setScalar(0.6); // small and cute
+bouquet.rotation.z = 0.05;
+bouquet.scale.setScalar(0.72); // small and cute
 scene.add(bouquet);
 
 // plaque on a plinth: "For You"
