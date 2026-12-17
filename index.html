@@ -428,6 +428,13 @@ function miniClip(x,z,rot){
 miniClip(6.12,-6.55,0.5);
 miniClip(6.45,-6.15,-0.7);
 
+// one black hair rubber band on the table
+const rubberBand = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.05, 14, 40),
+  new THREE.MeshStandardMaterial({ color:0x111114, roughness:0.85 }));
+rubberBand.rotation.x = Math.PI/2 - 0.12;
+rubberBand.position.set(5.92, 0.61, -5.92);
+scene.add(rubberBand);
+
 // plaque on a plinth: "For You"
 function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   const c = document.createElement('canvas'); c.width=w; c.height=h;
