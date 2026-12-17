@@ -579,7 +579,6 @@ const playerScreen=new THREE.Mesh(new THREE.PlaneGeometry(7.05,3.95),
 playerScreen.position.set(0,2.6,8.33); playerScreen.rotation.y=Math.PI;
 playerScreen.userData.isPlayer=true;
 scene.add(playerScreen);
-photoMeshes.push(playerScreen);
 document.getElementById('playerClose').onclick=()=>{
   document.getElementById('player').style.display='none';
   document.getElementById('playerFrame').src='';
@@ -641,7 +640,7 @@ sign.position.set(-5.5, 4.32, -8.28);
 scene.add(sign);
 
 // ---------- framed photos ----------
-const photoMeshes = [];
+const photoMeshes = [playerScreen];
 const loader = new THREE.TextureLoader();
 loader.setCrossOrigin('anonymous');
 function addPhoto(photo, x, y, z, rotY, scale=1){
