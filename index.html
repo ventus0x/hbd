@@ -327,6 +327,37 @@ const dairyMilk = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 1.0),
 dairyMilk.position.set(3.28, 0.59, -6.4); dairyMilk.rotation.y = -0.16;
 scene.add(dairyMilk);
 
+// two 5 Star packets beside the Dairy Milk
+const starCanvas = document.createElement('canvas'); starCanvas.width = 320; starCanvas.height = 800;
+const sg = starCanvas.getContext('2d');
+const starGrad = sg.createLinearGradient(0,0,320,800);
+starGrad.addColorStop(0,'#f6c945'); starGrad.addColorStop(0.5,'#d99a16'); starGrad.addColorStop(1,'#f2bd2e');
+sg.fillStyle = starGrad; sg.fillRect(0,0,320,800);
+sg.fillStyle = '#ffffff'; sg.fillRect(30,42,44,44);
+sg.strokeStyle = '#0a7d2c'; sg.lineWidth = 5; sg.strokeRect(30,42,44,44);
+sg.fillStyle = '#0a7d2c'; sg.beginPath(); sg.arc(52,64,12,0,Math.PI*2); sg.fill();
+sg.fillStyle = '#3b1470'; sg.beginPath(); sg.ellipse(205,95,72,46,-0.3,0,Math.PI*2); sg.fill();
+sg.fillStyle = '#d4af37'; sg.textAlign = 'center'; sg.font = 'italic bold 34px Georgia,serif';
+sg.fillText('Cadbury', 205, 108);
+sg.save(); sg.translate(160,400); sg.rotate(Math.PI/2);
+sg.font = 'italic bold 118px Arial';
+sg.lineWidth = 16; sg.strokeStyle = '#c8102e'; sg.strokeText('5 Star', 0, 40);
+sg.fillStyle = '#ffffff'; sg.fillText('5 Star', 0, 40);
+sg.restore();
+sg.fillStyle = '#3b1470'; sg.fillRect(18,470,58,190);
+sg.save(); sg.translate(48,565); sg.rotate(-Math.PI/2);
+sg.fillStyle = '#ffd21f'; sg.font = 'bold 30px Arial'; sg.fillText('SOFTER BAR', 0, 10); sg.restore();
+sg.fillStyle = '#5a2d16'; sg.beginPath(); sg.ellipse(190,665,72,48,-0.4,0,Math.PI*2); sg.fill();
+sg.fillStyle = '#8a4b21'; sg.beginPath(); sg.ellipse(175,652,44,30,-0.4,0,Math.PI*2); sg.fill();
+const starTex = new THREE.CanvasTexture(starCanvas); starTex.colorSpace = THREE.SRGBColorSpace;
+const starSide = new THREE.MeshStandardMaterial({ color:0xd99a16, roughness:0.28, metalness:0.35 });
+[[4.02, 0.18],[4.48, -0.14]].forEach(([x,rot])=>{
+  const fiveStar = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 1.05),
+    [starSide, starSide, new THREE.MeshStandardMaterial({ map:starTex, roughness:0.25, metalness:0.25 }), starSide, starSide, starSide]);
+  fiveStar.position.set(x, 0.59, -6.4); fiveStar.rotation.y = rot;
+  scene.add(fiveStar);
+});
+
 // plaque on a plinth: "For You"
 function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   const c = document.createElement('canvas'); c.width=w; c.height=h;
