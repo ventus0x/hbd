@@ -585,6 +585,36 @@ const playerScreen=new THREE.Mesh(new THREE.PlaneGeometry(7.05,3.95),
 playerScreen.position.set(0,2.6,8.33); playerScreen.rotation.y=Math.PI;
 playerScreen.userData.isPlayer=true;
 scene.add(playerScreen);
+
+// tap to play label + play/pause button on the TV
+const tvUiCanvas=document.createElement('canvas'); tvUiCanvas.width=1024; tvUiCanvas.height=576;
+const tvUiTex=new THREE.CanvasTexture(tvUiCanvas); tvUiTex.colorSpace=THREE.SRGBColorSpace;
+function drawTvUi(){
+  const g=tvUiCanvas.getContext('2d');
+  g.clearRect(0,0,1024,576);
+  g.beginPath(); g.arc(512,288,72,0,Math.PI*2);
+  g.fillStyle='rgba(0,0,0,.45)'; g.fill();
+  g.strokeStyle='rgba(255,255,255,.9)'; g.lineWidth=5; g.stroke();
+  g.fillStyle='#ffffff';
+  if (tvVideo.paused){
+    g.beginPath(); g.moveTo(488,240); g.lineTo(488,336); g.lineTo(565,288); g.closePath(); g.fill();
+  } else {
+    g.fillRect(478,242,26,92); g.fillRect(522,242,26,92);
+  }
+  g.font='bold 44px Georgia,serif'; g.textAlign='center';
+  g.shadowColor='rgba(0,0,0,.8)'; g.shadowBlur=10;
+  g.fillText(tvVideo.paused ? 'Tap to play' : 'Tap to pause',512,520);
+  tvUiTex.needsUpdate=true;
+}
+const tvUi=new THREE.Mesh(new THREE.PlaneGeometry(7.05,3.95),
+  new THREE.MeshBasicMaterial({ map:tvUiTex, transparent:true, depthWrite:false }));
+tvUi.position.set(0,2.6,8.31); tvUi.rotation.y=Math.PI;
+tvUi.userData.isPlayer=true;
+scene.add(tvUi);
+photoMeshes.push(tvUi);
+tvVideo.addEventListener('play',drawTvUi);
+tvVideo.addEventListener('pause',drawTvUi);
+drawTvUi();
 document.getElementById('playerClose').onclick=()=>{
   document.getElementById('player').style.display='none';
   const pf=document.getElementById('playerFrame'); pf.pause(); pf.currentTime=0;
