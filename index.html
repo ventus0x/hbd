@@ -549,6 +549,31 @@ drop.scale.y=1.35; drop.position.y=3.55; chandelier.add(drop);
 chandelier.position.set(0,0,-1);
 scene.add(chandelier);
 
+// "I love you" in many languages covering the front wall
+const loveCanvas=document.createElement('canvas'); loveCanvas.width=2048; loveCanvas.height=512;
+const lg=loveCanvas.getContext('2d');
+lg.fillStyle='#fff5f8'; lg.fillRect(0,0,2048,512);
+const loveLines=[
+ 'I love you ❤️  Ma timilai maya garchu ❤️  Je t\'aime ❤️  Te amo ❤️  Ich liebe dich ❤️  Ti amo ❤️  Eu te amo ❤️  Ik hou van jou ❤️',
+ '愛してる ❤️  사랑해 ❤️  我爱你 ❤️  Я тебя люблю ❤️  Seni seviyorum ❤️  Kocham cię ❤️  Szeretlek ❤️  Te iubesc ❤️',
+ 'Σ\'αγαπώ ❤️  אני אוהב אותך ❤️  أحبك ❤️  دوستت دارم ❤️  मैं तुमसे प्यार करता हूँ ❤️  আমি তোমাকে ভালোবাসি ❤️  நான் உன்னை காதலிக்கிறேன் ❤️',
+ 'Nakupenda ❤️  Ngiyakuthanda ❤️  Ndikukonda ❤️  Mahal kita ❤️  Saya cinta kamu ❤️  Anh yêu em ❤️  ฉันรักคุณ ❤️  Saya sayang awak ❤️',
+ 'Miluji tě ❤️  Ľúbim ťa ❤️  Volim te ❤️  Ljubim te ❤️  Обичам те ❤️  Волим те ❤️  Të dua ❤️  Ma armastan sind ❤️',
+ 'Es mīlu tevi ❤️  Aš tave myliu ❤️  Rakastan sinua ❤️  Jeg elsker dig ❤️  Jag älskar dig ❤️  Jeg elsker deg ❤️  Ég elska þig ❤️',
+ 'Gráim thú ❤️  Dw i\'n dy garu di ❤️  Tha gaol agam ort ❤️  T\'estim ❤️  Maite zaitut ❤️  Quérote ❤️  Inħobbok ❤️  Volim te ❤️'
+];
+lg.textAlign='center';
+loveLines.forEach((line,i)=>{
+  lg.fillStyle=['#e75480','#c2185b','#ff5c8a','#d6336c'][i%4];
+  lg.font='bold 40px Georgia,serif';
+  lg.fillText(line,1024,62+i*68);
+});
+const loveTex=new THREE.CanvasTexture(loveCanvas); loveTex.colorSpace=THREE.SRGBColorSpace;
+const loveWall=new THREE.Mesh(new THREE.PlaneGeometry(17,4.25),
+  new THREE.MeshStandardMaterial({ map:loveTex, roughness:0.85 }));
+loveWall.position.set(0,2.55,8.34); loveWall.rotation.y=Math.PI;
+scene.add(loveWall);
+
 // fairy lights + balloons on the other table
 const bulbColors = [0xffd166, 0xff8fab, 0xffffff, 0xffb3c6];
 // ring of lights surrounding the balloons all around
