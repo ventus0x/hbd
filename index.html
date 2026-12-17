@@ -435,6 +435,16 @@ rubberBand.rotation.x = Math.PI/2 - 0.12;
 rubberBand.position.set(5.92, 0.61, -5.92);
 scene.add(rubberBand);
 
+// glass cover over the table
+const glassCover = new THREE.Mesh(new THREE.BoxGeometry(6.6, 1.7, 1.75),
+  new THREE.MeshStandardMaterial({ color:0xdff4ff, roughness:0.05, metalness:0.1, transparent:true, opacity:0.16, depthWrite:false, side:THREE.DoubleSide }));
+glassCover.position.set(3.5, 1.42, -6.4);
+scene.add(glassCover);
+const glassEdges = new THREE.LineSegments(new THREE.EdgesGeometry(glassCover.geometry),
+  new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.75 }));
+glassEdges.position.copy(glassCover.position);
+scene.add(glassEdges);
+
 // plaque on a plinth: "For You"
 function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   const c = document.createElement('canvas'); c.width=w; c.height=h;
