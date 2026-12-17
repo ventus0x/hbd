@@ -453,6 +453,25 @@ const glassEdges2 = new THREE.LineSegments(new THREE.EdgesGeometry(glassCover2.g
 glassEdges2.position.copy(glassCover2.position);
 scene.add(glassEdges2);
 
+// green dustbin in the right corner on our side, "use me"
+const dustbin = new THREE.Group();
+const binGreen = new THREE.MeshStandardMaterial({ color:0x1e9e57, roughness:0.55 });
+const binBody = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.42, 1.05, 24, 1, true), binGreen);
+binBody.position.y = 0.53; dustbin.add(binBody);
+const binBottom = new THREE.Mesh(new THREE.CircleGeometry(0.42, 24), binGreen);
+binBottom.rotation.x = -Math.PI/2; binBottom.position.y = 0.02; dustbin.add(binBottom);
+const binRim = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.055, 12, 32),
+  new THREE.MeshStandardMaterial({ color:0x157347, roughness:0.5 }));
+binRim.rotation.x = Math.PI/2; binRim.position.y = 1.06; dustbin.add(binRim);
+const binInner = new THREE.Mesh(new THREE.CircleGeometry(0.48, 24),
+  new THREE.MeshStandardMaterial({ color:0x0b2e1a, roughness:0.9 }));
+binInner.rotation.x = -Math.PI/2; binInner.position.y = 0.98; dustbin.add(binInner);
+const useMe = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.34),
+  new THREE.MeshBasicMaterial({ map:textTexture(['use me'],'#1e9e57','#ffffff',700,330) }));
+useMe.position.set(0, 0.58, 0.5); dustbin.add(useMe);
+dustbin.position.set(10.4, 0, 6.3); dustbin.rotation.y = -0.55;
+scene.add(dustbin);
+
 // fairy lights + balloons on the other table
 const bulbColors = [0xffd166, 0xff8fab, 0xffffff, 0xffb3c6];
 // ring of lights surrounding the balloons all around
