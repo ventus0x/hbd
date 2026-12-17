@@ -150,9 +150,10 @@ function textTexture(lines, bg='#17171f', fg='#ffffff', w=1024, h=512){
   const g = c.getContext('2d');
   g.fillStyle=bg; g.fillRect(0,0,w,h);
   g.fillStyle=fg; g.textAlign='center';
+  g.textBaseline = 'middle';
   lines.forEach((line,i)=>{
     g.font = (i===0 ? `bold ${line.length>18?58:92}px Georgia,serif` : '44px Georgia,serif');
-    g.fillText(line, w/2, h/2 - 40 + i*105);
+    g.fillText(line, w/2, h/2 + (i-(lines.length-1)/2)*105);
   });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
@@ -162,9 +163,9 @@ plaque.position.set(7.6, 1.55, -4.2); plaque.rotation.x = -0.18;
 scene.add(plaque);
 
 // floating sign like the reel's chat bubble
-const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.85),
+const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 0.68),
   new THREE.MeshBasicMaterial({ map:textTexture(['Subi Dhubi Don ❤️'],'#ffffff','#222222',1400,190), transparent:false }));
-sign.position.set(-5.5, 3.62, -8.28);
+sign.position.set(-5.5, 4.32, -8.28);
 scene.add(sign);
 
 // ---------- framed photos ----------
@@ -193,12 +194,12 @@ function addPhoto(photo, x, y, z, rotY, scale=1){
 addPhoto(PHOTOS[0],  4.6, 2.7, -8.32, 0, 1.25);
 const heroLabel = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 0.5),
   new THREE.MeshBasicMaterial({ map:textTexture(['jabarjasti khicheko photo 🥲'],'#ffffff','#222222',1400,260) }));
-heroLabel.position.set(4.6, 1.12, -8.3);
+heroLabel.position.set(4.6, 1.08, -8.3);
 scene.add(heroLabel);
 addPhoto(PHOTOS[1],  0.4, 2.6, -8.32, 0, 1);
 const bhootLabel = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.45),
   new THREE.MeshBasicMaterial({ map:textTexture(['Bhoot sathi 👻'],'#ffffff','#222222',1200,260) }));
-bhootLabel.position.set(0.4, 1.3, -8.3);
+bhootLabel.position.set(0.4, 1.24, -8.3);
 scene.add(bhootLabel);
 addPhoto(PHOTOS[2], -3.4, 2.6, -8.32, 0, 1);
 addPhoto(PHOTOS[8], -7.4, 2.6, -8.32, 0, 1);
@@ -206,7 +207,7 @@ addPhoto(PHOTOS[8], -7.4, 2.6, -8.32, 0, 1);
 addPhoto(PHOTOS[3], -11.82, 2.6, -4.5,  Math.PI/2, 1);
 const bakhraLabel = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.45),
   new THREE.MeshBasicMaterial({ map:textTexture(['bakhra ko topi 😅'],'#ffffff','#222222',1200,260) }));
-bakhraLabel.position.set(-11.8, 1.3, -4.5); bakhraLabel.rotation.y = Math.PI/2;
+bakhraLabel.position.set(-11.8, 1.24, -4.5); bakhraLabel.rotation.y = Math.PI/2;
 scene.add(bakhraLabel);
 addPhoto(PHOTOS[4], -11.82, 2.6, -0.5,  Math.PI/2, 1);
 addPhoto(PHOTOS[5], -11.82, 2.6,  3.5,  Math.PI/2, 1);
