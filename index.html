@@ -444,9 +444,9 @@ const glassEdges = new THREE.LineSegments(new THREE.EdgesGeometry(glassCover.geo
   new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.75 }));
 glassEdges.position.copy(glassCover.position);
 scene.add(glassEdges);
-const glassCover2 = new THREE.Mesh(new THREE.BoxGeometry(4.7, 2.3, 1.8),
+const glassCover2 = new THREE.Mesh(new THREE.BoxGeometry(4.45, 1.95, 1.7),
   new THREE.MeshStandardMaterial({ color:0xdff4ff, roughness:0.05, metalness:0.1, transparent:true, opacity:0.14, depthWrite:false, side:THREE.DoubleSide }));
-glassCover2.position.set(-5.5, 1.72, -6.4);
+glassCover2.position.set(-5.5, 1.54, -6.4);
 scene.add(glassCover2);
 const glassEdges2 = new THREE.LineSegments(new THREE.EdgesGeometry(glassCover2.geometry),
   new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.75 }));
