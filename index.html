@@ -144,78 +144,87 @@ box(6.5, 0.55, 1.6, 0xffffff, 3.5, 0.28, -6.4);
 box(4.5, 0.55, 1.6, 0xffffff, -5.5, 0.28, -6.4);
 box(3.2, 0.9, 1.4, 0xffffff, 7.6, 0.45, -4.2);
 
-// small 3D bouquet like Samir's video: one big red satin rose, cream wrapper, red bow
+// pink rose bouquet like Samir's photo, black wrapper changed to pink
 const bouquet = new THREE.Group();
-const creamMat = new THREE.MeshStandardMaterial({ color:0xffe9ec, roughness:0.8, side:THREE.DoubleSide });
-const creamShade = new THREE.MeshStandardMaterial({ color:0xf9cfd8, roughness:0.8, side:THREE.DoubleSide });
-// layered pointed wrapper sheets, fanned out
-for (let i=0;i<7;i++){
-  const a = (i/7)*Math.PI*2;
-  const sheet = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.92, 24), i%2 ? creamMat : creamShade);
-  sheet.scale.set(1.45, 1, 0.32);
-  sheet.position.set(Math.cos(a)*0.16, 0.42, Math.sin(a)*0.16);
-  sheet.rotation.set(Math.sin(a)*0.38, -a, -Math.cos(a)*0.38);
-  bouquet.add(sheet);
-}
-const wrapCore = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.1, 0.7, 20, 1, true), creamMat);
-wrapCore.position.y = 0.36; bouquet.add(wrapCore);
-// red ribbon bow at the pinch
-const bowMat = new THREE.MeshStandardMaterial({ color:0xd90429, roughness:0.45 });
-const pinch = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.05, 10, 24), bowMat);
-pinch.rotation.x = Math.PI/2; pinch.position.y = 0.34; bouquet.add(pinch);
-[-1,1].forEach(side=>{
-  const loop = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), bowMat);
-  loop.scale.set(1.55, 0.78, 0.5);
-  loop.position.set(side*0.2, 0.38, 0.2); loop.rotation.z = side*0.45; bouquet.add(loop);
-  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.3, 10), bowMat);
-  tail.position.set(side*0.1, 0.16, 0.17); tail.rotation.z = side*0.5 + Math.PI; bouquet.add(tail);
-});
-// decorative scalloped top row of the wrapper
-for (let i=0;i<9;i++){
-  const a = (i/9)*Math.PI*2 + 0.2;
-  const scallop = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 10), i%2 ? creamMat : creamShade);
-  scallop.scale.set(1.25, 0.55, 0.4);
-  scallop.position.set(Math.cos(a)*0.42, 0.82, Math.sin(a)*0.42);
-  scallop.rotation.set(Math.sin(a)*0.55, -a, -Math.cos(a)*0.55);
-  bouquet.add(scallop);
-}
-// gold trim along the wrapper edge, like the photo
+const wrapPink = new THREE.MeshStandardMaterial({ color:0xf7a8c4, roughness:0.65, side:THREE.DoubleSide });
+const wrapDeep = new THREE.MeshStandardMaterial({ color:0xec6fa5, roughness:0.65, side:THREE.DoubleSide });
 const goldMat = new THREE.MeshStandardMaterial({ color:0xc9a24b, roughness:0.35, metalness:0.55 });
-const goldTrim = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.028, 8, 40), goldMat);
-goldTrim.rotation.x = Math.PI/2 - 0.18; goldTrim.position.y = 0.78; goldTrim.scale.set(1.25, 0.8, 1);
-bouquet.add(goldTrim);
-// pointed wrapper sheets hanging below the bow
-for (let i=0;i<5;i++){
-  const a = (i/5)*Math.PI*2 + 0.4;
-  const lower = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.62, 20), i%2 ? creamMat : creamShade);
-  lower.scale.set(1.3, 1, 0.35);
-  lower.position.set(Math.cos(a)*0.13, 0.08, Math.sin(a)*0.13);
-  lower.rotation.set(Math.PI + Math.sin(a)*0.35, -a, -Math.cos(a)*0.35);
-  bouquet.add(lower);
+// pointed wrapper sheets fanned out, pink with gold edge
+for (let i=0;i<9;i++){
+  const a = (i/9)*Math.PI*2;
+  const sheet = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.05, 4), i%2 ? wrapPink : wrapDeep);
+  sheet.scale.set(1.25, 1, 0.3);
+  sheet.position.set(Math.cos(a)*0.34, 0.45, Math.sin(a)*0.34);
+  sheet.rotation.set(Math.sin(a)*0.62, -a, -Math.cos(a)*0.62);
+  bouquet.add(sheet);
+  const edge = new THREE.Mesh(new THREE.ConeGeometry(0.43, 0.16, 4), goldMat);
+  edge.scale.set(1.25, 1, 0.3);
+  edge.position.set(Math.cos(a)*0.62, 0.82, Math.sin(a)*0.62);
+  edge.rotation.copy(sheet.rotation);
+  bouquet.add(edge);
 }
-// one big red satin rose, spiral petals
-const rose = new THREE.Group();
-const roseMats = [0xd90429, 0xb80322, 0xef233c].map(c=>new THREE.MeshStandardMaterial({ color:c, roughness:0.16, metalness:0.12, emissive:0x3d000a })); // halka shining satin
-for (let ring=0; ring<3; ring++){
-  const count = 9 - ring*2, radius = 0.3 - ring*0.09, size = 0.17 - ring*0.03;
+const wrapCore = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.13, 0.75, 20, 1, true), wrapPink);
+wrapCore.position.y = 0.38; bouquet.add(wrapCore);
+// ribbon tails below the pinch
+const ribbonMat = new THREE.MeshStandardMaterial({ color:0xfff1f5, roughness:0.4, side:THREE.DoubleSide });
+[-1,1].forEach(side=>{
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.62, 12), ribbonMat);
+  tail.scale.set(1, 1, 0.35);
+  tail.position.set(side*0.14, -0.05, 0.2);
+  tail.rotation.set(Math.PI, 0, side*0.28);
+  bouquet.add(tail);
+  const loop = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), wrapDeep);
+  loop.scale.set(1.5, 0.7, 0.5);
+  loop.position.set(side*0.19, 0.34, 0.24); loop.rotation.z = side*0.45; bouquet.add(loop);
+});
+// green leaves around the roses
+const leafMat = new THREE.MeshStandardMaterial({ color:0x2e7d4f, roughness:0.65 });
+for (let i=0;i<14;i++){
+  const a = i/14*Math.PI*2;
+  const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 8), leafMat);
+  leaf.scale.set(1.25, 0.3, 0.55);
+  leaf.position.set(Math.cos(a)*0.52, 0.86, Math.sin(a)*0.52);
+  leaf.rotation.y = -a; bouquet.add(leaf);
+}
+// baby's breath: tiny white flowers
+const breathMat = new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.5 });
+for (let i=0;i<70;i++){
+  const a = Math.random()*Math.PI*2, r = 0.42 + Math.random()*0.28;
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), breathMat);
+  dot.position.set(Math.cos(a)*r, 0.92 + Math.random()*0.16, Math.sin(a)*r);
+  bouquet.add(dot);
+}
+// cluster of pink roses, halka shining
+const pinkRoseMats = [0xf06292, 0xec407a, 0xf48fb1].map(c=>new THREE.MeshStandardMaterial({ color:c, roughness:0.22, metalness:0.08, emissive:0x2b000d }));
+function pinkRose(x,y,z,scale){
+  const rose = new THREE.Group();
+  for (let ring=0; ring<2; ring++){
+    const count = ring ? 5 : 8, radius = ring ? 0.05 : 0.1;
+    for (let i=0;i<count;i++){
+      const a = i/count*Math.PI*2 + ring*0.6;
+      const petal = new THREE.Mesh(new THREE.SphereGeometry(0.085-ring*0.02, 12, 8), pinkRoseMats[(i+ring)%3]);
+      petal.scale.set(1, 0.45, 0.8);
+      petal.position.set(Math.cos(a)*radius, ring*0.045, Math.sin(a)*radius);
+      petal.rotation.y = -a;
+      rose.add(petal);
+    }
+  }
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), pinkRoseMats[1]);
+  core.scale.y = 0.75; core.position.y = 0.08; rose.add(core);
+  rose.position.set(x,y,z); rose.scale.setScalar(scale);
+  bouquet.add(rose);
+}
+pinkRose(0, 1.06, 0, 1.15);
+for (let ring=1; ring<=2; ring++){
+  const count = ring*6, r = ring*0.24;
   for (let i=0;i<count;i++){
-    const a = i/count*Math.PI*2 + ring*0.5;
-    const petal = new THREE.Mesh(new THREE.SphereGeometry(size, 14, 10), roseMats[(i+ring)%3]);
-    petal.scale.set(1, 0.42, 0.78);
-    petal.position.set(Math.cos(a)*radius, ring*0.07, Math.sin(a)*radius);
-    petal.rotation.y = -a; petal.rotation.z = Math.cos(a)*0.35; petal.rotation.x = -Math.sin(a)*0.35;
-    rose.add(petal);
+    const a = i/count*Math.PI*2 + ring*0.35;
+    pinkRose(Math.cos(a)*r, 1.06 - ring*0.07, Math.sin(a)*r, 1.05 - ring*0.08);
   }
 }
-const roseCore = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), roseMats[1]);
-roseCore.scale.y = 0.75; roseCore.position.y = 0.16; rose.add(roseCore);
-const roseSwirl = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.035, 10, 24), roseMats[2]);
-roseSwirl.rotation.x = Math.PI/2; roseSwirl.position.y = 0.25; rose.add(roseSwirl);
-rose.position.y = 0.84; rose.rotation.x = 0.35; rose.scale.setScalar(1.18);
-bouquet.add(rose);
 bouquet.position.set(1.0, 0.86, -6.05);
-bouquet.rotation.set(1.32, 0, -0.12); // lying down on the table, rose facing our side
-bouquet.scale.setScalar(0.72); // small and cute
+bouquet.rotation.set(1.32, 0, -0.12); // lying down, flowers facing our side
+bouquet.scale.setScalar(0.66); // small and cute
 scene.add(bouquet);
 
 // Enchanteur Romantic perfume box, right side of the bouquet
