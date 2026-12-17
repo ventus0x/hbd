@@ -81,7 +81,7 @@ const player = new THREE.Object3D();
 player.position.set(0, 1.7, 7.2);
 player.add(camera);
 scene.add(player);
-let yaw = Math.PI, pitch = -0.05; // face into the room
+let yaw = 0, pitch = -0.05; // face into the room (towards the black wall)
 
 // ---------- lights ----------
 scene.add(new THREE.AmbientLight(0xffffff, 0.75));
