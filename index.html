@@ -611,7 +611,6 @@ const tvUi=new THREE.Mesh(new THREE.PlaneGeometry(7.05,3.95),
 tvUi.position.set(0,2.6,8.31); tvUi.rotation.y=Math.PI;
 tvUi.userData.isPlayer=true;
 scene.add(tvUi);
-photoMeshes.push(tvUi);
 tvVideo.addEventListener('play',drawTvUi);
 tvVideo.addEventListener('pause',drawTvUi);
 drawTvUi();
@@ -676,7 +675,7 @@ sign.position.set(-5.5, 4.32, -8.28);
 scene.add(sign);
 
 // ---------- framed photos ----------
-const photoMeshes = [playerScreen];
+const photoMeshes = [playerScreen, tvUi];
 const loader = new THREE.TextureLoader();
 loader.setCrossOrigin('anonymous');
 function addPhoto(photo, x, y, z, rotY, scale=1){
