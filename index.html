@@ -465,12 +465,12 @@ for (let row=0; row<4; row++){
   scene.add(wire);
 }
 const balloonColors=[0xff5c8a,0xff2e63,0xffc2d4,0xffffff,0xff8fab];
-[[-6.9,1.35,-6.55],[-6.35,1.55,-6.3],[-5.85,1.4,-6.6],[-5.35,1.6,-6.35],[-4.9,1.32,-6.55]].forEach(([x,y,z],i)=>{
+[[-7.45,1.35,-6.9],[-7.45,1.5,-6.0],[-6.9,1.6,-5.75],[-6.2,1.38,-5.7],[-5.5,1.62,-5.75],[-4.8,1.4,-5.7],[-4.1,1.58,-5.8],[-3.65,1.42,-6.3],[-3.65,1.55,-7.0]].forEach(([x,y,z],i)=>{
   const balloon=new THREE.Mesh(new THREE.SphereGeometry(0.34,24,18),
-    new THREE.MeshStandardMaterial({ color:balloonColors[i], roughness:0.18, metalness:0.05 }));
+    new THREE.MeshStandardMaterial({ color:balloonColors[i%balloonColors.length], roughness:0.18, metalness:0.05 }));
   balloon.scale.set(0.85,0.95,0.85); balloon.position.set(x,y,z); scene.add(balloon);
   const knot=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.1,10),
-    new THREE.MeshStandardMaterial({ color:balloonColors[i], roughness:0.4 }));
+    new THREE.MeshStandardMaterial({ color:balloonColors[i%balloonColors.length], roughness:0.4 }));
   knot.position.set(x,y-0.44,z); knot.rotation.x=Math.PI; scene.add(knot);
   const string=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,y-0.95,6),
     new THREE.MeshBasicMaterial({ color:0xcccccc }));
