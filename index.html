@@ -447,31 +447,16 @@ scene.add(glassEdges);
 
 // fairy lights + balloons on the other table
 const bulbColors = [0xffd166, 0xff8fab, 0xffffff, 0xffb3c6];
-for (let row=0; row<4; row++){
-  const y0 = 2.7 - row*0.38, z = -5.42 - row*0.16; // lights in front of the balloons
-  const points = [];
-  for (let i=0;i<=40;i++){
-    const t=i/40, x=-7.6 + t*4.4;
-    const y=y0 - Math.sin(t*Math.PI*3)*0.22;
-    points.push(new THREE.Vector3(x,y,z));
-    if (true){
-      const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,8),
-        new THREE.MeshBasicMaterial({ color:bulbColors[(i+row)%4] }));
-      bulb.position.set(x,y-0.07,z); scene.add(bulb);
-    }
-  }
-  const wire=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
-    new THREE.LineBasicMaterial({ color:0x444455 }));
-  scene.add(wire);
-}
 // ring of lights surrounding the balloons all around
-for (let i=0;i<64;i++){
-  const t=i/64, per=t*Math.PI*2;
-  const x=-5.55 + Math.cos(per)*2.05, z=-6.35 + Math.sin(per)*0.85;
-  const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,8),
-    new THREE.MeshBasicMaterial({ color:bulbColors[i%4] }));
-  bulb.position.set(x, 1.95 + Math.sin(per*4)*0.14, z); scene.add(bulb);
-}
+[1.72, 2.02].forEach((ringY, ring)=>{
+  for (let i=0;i<64;i++){
+    const t=i/64, per=t*Math.PI*2;
+    const x=-5.55 + Math.cos(per)*2.05, z=-6.35 + Math.sin(per)*0.85;
+    const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,8),
+      new THREE.MeshBasicMaterial({ color:bulbColors[(i+ring)%4] }));
+    bulb.position.set(x, ringY + Math.sin(per*4+ring)*0.1, z); scene.add(bulb);
+  }
+});
 const balloonColors=[0xff5c8a,0xff2e63,0xffc2d4,0xffffff,0xff8fab];
 [[-7.45,1.35,-6.9],[-7.45,1.5,-6.0],[-6.9,1.6,-5.75],[-6.2,1.38,-5.7],[-5.5,1.62,-5.75],[-4.8,1.4,-5.7],[-4.1,1.58,-5.8],[-3.65,1.42,-6.3],[-3.65,1.55,-7.0]].forEach(([x,y,z],i)=>{
   const balloon=new THREE.Mesh(new THREE.SphereGeometry(0.34,24,18),
